@@ -108,6 +108,13 @@ function setupSelectTextListener() {
     updateHover(related?.closest(CONTENT_BLOCK_SELECTOR) ?? null);
   }
 
+  function afterElement(target: HTMLElement) {
+    const translatedDiv = document.createElement('div');
+    const newContents = document.createTextNode("this is test content");
+    translatedDiv.appendChild(newContents);
+    target.after(translatedDiv);
+  }
+
   function cleanup() {
     document.removeEventListener("click", handler, true);
     document.removeEventListener("mouseover", overHandler, true);
@@ -121,6 +128,8 @@ function setupSelectTextListener() {
     const target = findSelectableElement(event.target as HTMLElement | null);
     const el = target?.closest(CONTENT_BLOCK_SELECTOR);
     if (!el) return;
+
+    afterElement(event.target as HTMLElement);
 
     const text = el.textContent?.trim() ?? "";
     if (!text) return;
