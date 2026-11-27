@@ -30,4 +30,4 @@ herdr pane run "$ollama_pane" "
 
 # Firefox extension
 herdr pane run "$webext_pane" \
-  "pnpx web-ext run -s dist/firefox"
+  "pnpm dev:firefox"
