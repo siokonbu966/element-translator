@@ -165,13 +165,17 @@ const EXCLUDE_SELECTOR = "a, nav, footer, aside, header, [role='navigation'], [r
 function collectMainContentTexts() {
   const container = getMainContainer();
   const elements = container.querySelectorAll(CONTENT_BLOCK_SELECTOR);
+  const filter_elements = Array.from(elements)
+    .filter((element): element is HTMLElement => element instanceof HTMLElement)
+    .map((element) => findSelectableElement(element))
+    .filter((el): el is HTMLElement => el !== null);
   let sentCount = 0;
   let skipCount = 0;
   let id = 0;
   const textList: Map<number, { element: Element }> = new Map(); 
 
-  for (const el of elements) {
-    if (el.closest(EXCLUDE_SELECTOR) && findSelectableElement(el)) continue;
+  for (const el of filter_elements) {
+    if (el.closest(EXCLUDE_SELECTOR)) continue;
 
     const text = (el.textContent ?? "").trim();
     if (!text) {
