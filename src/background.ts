@@ -129,8 +129,9 @@ async function appendHistory(item: HistoryItem) {
   await browser.storage.local.set({ history: next });
 }
 
+// shortcut keys
 browser.commands.onCommand.addListener(async (command) => {
-  console.log(command)
+  console.log(command) // debug
   if (command != "select-text") return;
 
   const [tab] = await browser.tabs.query({

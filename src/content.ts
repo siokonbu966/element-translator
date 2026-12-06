@@ -108,11 +108,19 @@ function setupSelectTextListener() {
     updateHover(related?.closest(CONTENT_BLOCK_SELECTOR) ?? null);
   }
 
+  function keyHandler(event: KeyboardEvent) {
+    if (event.key != "Escape") return;
+    event.preventDefault();
+    cleanup();
+  }
+
   function cleanup() {
     document.removeEventListener("click", handler, true);
     document.removeEventListener("mouseover", overHandler, true);
     document.removeEventListener("mouseout", outHandler, true);
+    document.removeEventListener("keydown", keyHandler, true);
     hovered?.classList.remove(HOVER_CLASS);
+    hovered = null;
     document.documentElement.classList.remove(SELECTING_CLASS);
     selecting = false;
   }
@@ -141,6 +149,7 @@ function setupSelectTextListener() {
   document.addEventListener("click", handler, true);
   document.addEventListener("mouseover", overHandler, true);
   document.addEventListener("mouseout", outHandler, true);
+  document.addEventListener("keydown", keyHandler, true);
 }
 
 function getMainContainer(): HTMLElement{
