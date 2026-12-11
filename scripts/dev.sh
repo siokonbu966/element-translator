@@ -30,4 +30,4 @@ herdr pane run "$ollama_pane" "
 
 # Firefox extension
 herdr pane run "$webext_pane" \
-  "./web-ext-firefox.sh"
+  "scripts/web-ext-firefox.sh"
