@@ -2,6 +2,8 @@
 
 set -eu
 
+device=$(uname)
+
 if [ -n "${FIREFOX_BINARY:-}" ]; then
   firefox_binary=$FIREFOX_BINARY
 elif command -v firefox >/dev/null 2>&1; then
@@ -27,6 +29,11 @@ if [ -z "$firefox_binary" ] || [ ! -x "$firefox_binary" ]; then
   exit 1
 fi
 
-exec pnpm exec web-ext run \
-  --source-dir dist/firefox \
-  --firefox-binary "$firefox_binary"
+if [ "$device" = "Linux" ]; then
+  exec pnpm exec web-ext run \
+    --source-dir dist/firefox
+else
+  exec pnpm exec web-ext run \
+    --source-dir dist/firefox \
+    --firefox-binary "$firefox_binary"
+fi

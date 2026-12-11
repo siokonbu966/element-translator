@@ -51,7 +51,6 @@ html.${SELECTING_CLASS}, html.${SELECTING_CLASS} * {
 }
 
 // div text element filters
-// Verifying whether it retains text
 function isLeafTextDiv(el: HTMLDivElement): boolean {
   if (!el.textContent?.trim()) return false;
 
@@ -59,12 +58,11 @@ function isLeafTextDiv(el: HTMLDivElement): boolean {
   return !Array.from(descendants).some((child) => child.textContent?.trim());
 }
 
-// Check child elements has allow tags
 function hasOnlyAllowedElementChildren(el: Element): boolean {
   const children = Array.from(el.children);
 
   return (
-    children.length > 0 &&
+    children.length >= 0 &&
     children.every((child) => ALLOWED_DIV_CHILD_TAGS.has(child.tagName))
   );
 }
@@ -73,13 +71,12 @@ function findSelectableElement(target: HTMLElement | null): Element | null {
   const textBlock = target?.closest("p, li");
   if (textBlock) return textBlock;
  
-  const divBlock = target?.closest("div");
-  const divLeaf = divBlock instanceof HTMLDivElement &&
-    isLeafTextDiv(divBlock) &&
-    hasOnlyAllowedElementChildren(divBlock)
-    ? divBlock
-    : null;
-  return divLeaf; 
+  let div = target?.closest("div") ?? null;
+  while (div instanceof HTMLDivElement) {
+    if (isLeafTextDiv(div) && hasOnlyAllowedElementChildren(div)) return div;
+    div = div?.parentElement?.closest("div") ?? null;
+  }
+  return null; 
 }
 
 let selecting = false;
@@ -110,11 +107,19 @@ function setupSelectTextListener() {
     updateHover(related?.closest(CONTENT_BLOCK_SELECTOR) ?? null);
   }
 
+  function keyHandler(event: KeyboardEvent) {
+    if (event.key != "Escape") return;
+    event.preventDefault();
+    cleanup();
+  }
+
   function cleanup() {
     document.removeEventListener("click", handler, true);
     document.removeEventListener("mouseover", overHandler, true);
     document.removeEventListener("mouseout", outHandler, true);
+    document.removeEventListener("keydown", keyHandler, true);
     hovered?.classList.remove(HOVER_CLASS);
+    hovered = null;
     document.documentElement.classList.remove(SELECTING_CLASS);
     selecting = false;
   }
@@ -143,6 +148,7 @@ function setupSelectTextListener() {
   document.addEventListener("click", handler, true);
   document.addEventListener("mouseover", overHandler, true);
   document.addEventListener("mouseout", outHandler, true);
+  document.addEventListener("keydown", keyHandler, true);
 }
 
 function getMainContainer(): HTMLElement{
@@ -162,7 +168,7 @@ function collectMainContentTexts() {
   const textList: Map<number, { element: Element }> = new Map(); 
 
   for (const el of elements) {
-    if (el.closest(EXCLUDE_SELECTOR) && findSelectableElement(el)) continue;
+    if (el.closest(EXCLUDE_SELECTOR)) continue;
 
     const text = (el.textContent ?? "").trim();
     if (!text) {
