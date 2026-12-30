@@ -137,25 +137,25 @@ export default function App({ variant = "popup" }: AppProps) {
     void browser.storage.local.set({ settings: next });
   }
 
-  async function startSelectText() {
-    const [tab] = await browser.tabs.query({
-      active: true,
-      currentWindow: true,
-    });
-    if (tab?.id) {
-      browser.tabs.sendMessage(tab.id, { type: "SELECT_TRANSLATE" });
-    }
-  }
+  //async function startSelectText() {
+  //  const [tab] = await browser.tabs.query({
+  //    active: true,
+  //    currentWindow: true,
+  //  });
+  //  if (tab?.id) {
+  //    browser.tabs.sendMessage(tab.id, { type: "SELECT_TRANSLATE" });
+  //  }
+  //}
 
-  async function allTextTranslate() {
-    const [tab] = await browser.tabs.query({
-      active: true,
-      currentWindow: true,
-    });
-    if (tab?.id) {
-      browser.tabs.sendMessage(tab.id, { type: "ALL_TEXT_TRANSLATE" });
-    }
-  }
+  //async function allTextTranslate() {
+  //  const [tab] = await browser.tabs.query({
+  //    active: true,
+  //    currentWindow: true,
+  //  });
+  //  if (tab?.id) {
+  //    browser.tabs.sendMessage(tab.id, { type: "ALL_TEXT_TRANSLATE" });
+  //  }
+  //}
 
   async function openWindow() {
     const width = Math.max(
@@ -286,33 +286,7 @@ export default function App({ variant = "popup" }: AppProps) {
             </button>
           </section>
 
-          <section className="actions-section" aria-label="Translation actions">
-            <div className="actions-grid">
-              <button
-                className="action-button action-button--primary"
-                type="button"
-                onClick={() => void startSelectText()}
-              >
-                <span className="action-symbol" aria-hidden="true">
-                  Aa
-                </span>
-                <span>Select text</span>
-              </button>
-              <button
-                className="action-button action-button--tonal"
-                type="button"
-                onClick={() => void allTextTranslate()}
-              >
-                <span
-                  className="action-symbol action-symbol--page"
-                  aria-hidden="true"
-                >
-                  ▤
-                </span>
-                <span>Translate page</span>
-              </button>
-            </div>
-          </section>
+          
         </div>
 
         <section className="history-section" aria-labelledby="history-title">
