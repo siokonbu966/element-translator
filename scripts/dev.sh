@@ -15,14 +15,14 @@ herdr pane rename "$webext_pane" web-ext
 
 # Ollamaが起動するまで待機
 herdr pane run "$ollama_pane" "
-  ollama run ${MODEL}
+  ollama run ${MODEL} </dev/null
 
   until curl -fsS http://localhost:11434/api/tags >/dev/null; do
     sleep 1
   done
 
   curl -fsS http://localhost:11434/api/generate \
-    -d '{\'model\':\'${MODEL}\',\'prompt\':\'\',\'keep_alive\':-1}' \
+    -d '{\"model\":\"${MODEL}\",\"prompt\":\"\",\"keep_alive\":-1}' \
     -o /dev/null
 
   echo 'Model ${MODEL} loaded'
@@ -30,4 +30,4 @@ herdr pane run "$ollama_pane" "
 
 # Firefox extension
 herdr pane run "$webext_pane" \
-  "scripts/web-ext-firefox.sh"
+  "pnpm dev:firefox"

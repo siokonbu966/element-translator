@@ -29,7 +29,7 @@ if [ -z "$firefox_binary" ] || [ ! -x "$firefox_binary" ]; then
   exit 1
 fi
 
-if [ "$device" = "Linux" ]; then
+if [ "$device" = "Linux" ] && [ -z "${FIREFOX_BINARY:-}" ]; then
   exec pnpm exec web-ext run \
     --source-dir dist/firefox
 else
