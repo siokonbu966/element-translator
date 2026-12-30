@@ -100,7 +100,9 @@ export default function App({ variant = "popup" }: AppProps) {
     setModelsError(null);
     setEndpointError(null);
     try {
-      const res = await fetch(`${normalizeBaseUrl(endpoint)}/v1/models`);
+      const res = await fetch(`${normalizeBaseUrl(endpoint)}/v1/models`, {
+        signal: AbortSignal.timeout(15_000),
+      });
       if (!res.ok) throw new Error(`GET /v1/models failed: ${res.status}`);
       const json = (await res.json()) as { data?: Array<{ id?: string }> };
       const nextModels = (json.data ?? [])
@@ -338,7 +340,10 @@ export default function App({ variant = "popup" }: AppProps) {
                   文
                 </span>
                 <p>No translations yet</p>
-                <span>Select text or translate a page to get started.</span>
+                <span>
+                  Return to the page, use your selection shortcut (default:
+                  Alt+Shift+Y), then click the text to translate.
+                </span>
               </div>
             ) : null}
           </div>

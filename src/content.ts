@@ -73,7 +73,7 @@ function findSelectableElement(target: HTMLElement | null): Element | null {
  
   let div = target?.closest("div") ?? null;
   while (div instanceof HTMLDivElement) {
-    if (isLeafTextDiv(div) && hasOnlyAllowedElementChildren(div)) return div;
+    if (hasOnlyAllowedElementChildren(div) && isLeafTextDiv(div)) return div;
     div = div?.parentElement?.closest("div") ?? null;
   }
   return null; 
